@@ -1,0 +1,26 @@
+$ python3 scripts/inp_sterilize.py examples/sample_valid.inp --out /tmp/sterilized_valid.inp
+{
+  "status": "PASS",
+  "file": "sample_valid.inp",
+  "input_bytes": 1042,
+  "rebuilt_bytes": 1042,
+  "orig_json_len": 927,
+  "rebuilt_json_len": 927,
+  "texture_count": 1,
+  "texture_sha256": [
+    "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77"
+  ],
+  "ext_sect_bytes": 16,
+  "golden_checked": false,
+  "output_sha256": "da9b9d36e5581dfdc35f69f96e762a404ee33a9b9688e9a98000a9f6c940c79a",
+  "wrote_out": true,
+  "out_path": "/tmp/sterilized_valid.inp"
+}
+EXIT_CODE=0
+
+$ python3 scripts/inp_sterilize.py examples/sample_broken.inp
+{
+  "status": "FAIL",
+  "error": "Schema validation failed:\n  - nodes.children[0].textures[0]: texture ID 99 out of range [0, 1) or sentinel 4294967295\n  - nodes.children[1].param: unresolved parameter UUID 9999"
+}
+EXIT_CODE=2
